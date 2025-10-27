@@ -1,0 +1,154 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #aa1d1df5, #964f4f);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+.container {
+  background: #fff;
+  margin: 30px auto;
+  border-radius: 20px;
+  max-width: 650px;
+  padding: 30px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+h1 {
+  color: #e91e1e;
+}
+
+p {
+  font-size: 18px;
+  color: #444;
+}
+
+button {
+  background-color: #d80c0cde;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-bottom: 20px;
+}
+
+button:hover {
+  background-color: #e91e63;
+  transform: scale(1.05);
+}
+
+.gallery {
+  margin-top: 30px;
+}
+
+/* --- POLAROID STYLES START HERE --- */
+/* --- FIXED POLAROID TEXT STYLE --- */
+.polaroid-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  width: 180px;
+  margin: 10px;
+  transform: rotate(calc(var(--rotation, 0deg)));
+  transition: transform 0.3s ease-in-out;
+}
+
+.polaroid-container img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.polaroid-container p {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #b76e79; /* rose-gold text */
+  font-family: "Comic Sans MS", cursive;
+  text-align: center;
+}
+
+.polaroid-container:hover {
+  transform: scale(1.05) rotate(0deg);
+  box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px; /* Spacing between Polaroids */
+  margin-top: 30px;
+  padding: 10px;
+}
+
+/* TARGETING THE IMAGE ELEMENT WITHIN THE PHOTOS CONTAINER */
+.photos img {
+  /* Dimensions for the actual picture portion */
+  width: 150px; 
+  height: 150px; 
+  
+  /* Polaroid Frame Simulation */
+  background-color: #fff; 
+  border: 10px solid #fff; /* Top/Side Frame */
+  border-bottom: 40px solid #fff; /* Thicker bottom part */
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  border-radius: 2px; 
+  margin: 0; /* Ensures no external margin from previous styles interferes */
+
+  /* Image content fit */
+  object-fit: cover; /* This is key for sizing the image content */
+
+  /* Transformation and Hover Effect */
+  transition: transform 0.3s ease-in-out; 
+  transform: rotate(calc(-5deg + var(--rotation, 0deg))); /* Default tilt */
+  z-index: 1; 
+}
+
+/* Alternate rotation for a scattered look */
+.photos img:nth-child(even) {
+    transform: rotate(calc(5deg + var(--rotation, 0deg))); 
+}
+
+/* Hover effect */
+.photos img:hover {
+  transform: scale(1.1) rotate(0deg); /* Enlarge and straighten on hover */
+  box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+  z-index: 10; /* Bring hovered image to front */
+}
+
+/* --- POLAROID STYLES END HERE --- */
+
+
+
+.snowflake, .star, .gift {
+  position: fixed;
+  top: -10px;
+  font-size: 24px;
+  animation: floatDown linear forwards;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+@keyframes floatDown {
+  0% {
+    transform: translateY(-10vh);  /* start above the screen */
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);  /* fall to bottom of screen */
+    opacity: 0.8;
+  }
+}
